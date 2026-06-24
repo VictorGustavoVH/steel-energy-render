@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Predicción de Consumo Eléctrico</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <section class="card">
+            <h1>Predicción de consumo eléctrico industrial</h1>
+
+            <p class="descripcion">
+                Esta aplicación utiliza un modelo de regresión para estimar el consumo de energía
+                eléctrica en kilowatt-hora a partir de variables eléctricas y operativas de una industria del acero.
+            </p>
+
+            <form method="POST">
+                <label for="Lagging_Current_Reactive.Power_kVarh">
+                    Potencia reactiva atrasada (kVarh)
+                </label>
+                <input
+                    type="number"
+                    step="0.01"
+                    name="Lagging_Current_Reactive.Power_kVarh"
+                    id="Lagging_Current_Reactive.Power_kVarh"
+                    required
+                    placeholder="Ejemplo: 2.95"
+                >
+
+                <label for="Lagging_Current_Power_Factor">
+                    Factor de potencia de corriente atrasada
+                </label>
+                <input
+                    type="number"
+                    step="0.01"
+                    name="Lagging_Current_Power_Factor"
+                    id="Lagging_Current_Power_Factor"
+                    required
+                    placeholder="Ejemplo: 73.21"
+                >
+
+                <label for="Leading_Current_Power_Factor">
+                    Factor de potencia de corriente adelantada
+                </label>
+                <input
+                    type="number"
+                    step="0.01"
+                    name="Leading_Current_Power_Factor"
+                    id="Leading_Current_Power_Factor"
+                    required
+                    placeholder="Ejemplo: 100"
+                >
+
+                <label for="NSM">
+                    Segundos desde medianoche, NSM
+                </label>
+                <input
+                    type="number"
+                    name="NSM"
+                    id="NSM"
+                    min="0"
+                    max="85500"
+                    required
+                    placeholder="Ejemplo: 900"
+                >
+
+                <label for="Leading_Current_Reactive_Power_kVarh">
+                    Potencia reactiva adelantada (kVarh)
+                </label>
+                <input
+                    type="number"
+                    step="0.01"
+                    name="Leading_Current_Reactive_Power_kVarh"
+                    id="Leading_Current_Reactive_Power_kVarh"
+                    required
+                    placeholder="Ejemplo: 0"
+                >
+
+                <label for="Load_Type">
+                    Tipo de carga eléctrica
+                </label>
+                <select name="Load_Type" id="Load_Type" required>
+                    <option value="Light_Load">Light_Load</option>
+                    <option value="Medium_Load">Medium_Load</option>
+                    <option value="Maximum_Load">Maximum_Load</option>
+                </select>
+
+                <button type="submit">Realizar predicción</button>
+            </form>
+
+            {% if prediccion is not none and prediccion != "" %}
+            <section class="resultado">
+                <h2>Resultado</h2>
+                <p>Consumo eléctrico estimado:</p>
+                <strong>{{ prediccion }} kWh</strong>
+            </section>
+             {% endif %}
+
+            {% if error %}
+                <section class="error">
+                    <p>{{ error }}</p>
+                </section>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

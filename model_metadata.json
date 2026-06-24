@@ -1,0 +1,44 @@
+{
+    "model_file": "modelo_consumo_energia.pkl",
+    "target_name": "Usage_kWh",
+    "target_unit": "kWh",
+    "features_required": [
+        "Lagging_Current_Reactive.Power_kVarh",
+        "Lagging_Current_Power_Factor",
+        "Leading_Current_Power_Factor",
+        "NSM",
+        "Leading_Current_Reactive_Power_kVarh",
+        "Load_Type"
+    ],
+    "field_types": {
+        "Lagging_Current_Reactive.Power_kVarh": "numeric",
+        "Lagging_Current_Power_Factor": "numeric",
+        "Leading_Current_Power_Factor": "numeric",
+        "NSM": "numeric",
+        "Leading_Current_Reactive_Power_kVarh": "numeric",
+        "Load_Type": "categorical"
+    },
+    "categories": {
+        "Load_Type": [
+            "Light_Load",
+            "Maximum_Load",
+            "Medium_Load"
+        ]
+    },
+    "descriptions": {
+        "Lagging_Current_Reactive.Power_kVarh": "Potencia reactiva atrasada registrada en kVarh",
+        "Leading_Current_Reactive_Power_kVarh": "Potencia reactiva adelantada registrada en kVarh",
+        "Lagging_Current_Power_Factor": "Factor de potencia asociado a corriente atrasada",
+        "Leading_Current_Power_Factor": "Factor de potencia asociado a corriente adelantada",
+        "NSM": "Segundos transcurridos desde medianoche",
+        "WeekStatus": "Tipo de día: día laboral o fin de semana",
+        "Day_of_week": "Día de la semana",
+        "Load_Type": "Tipo de carga eléctrica",
+        "month": "Mes del registro",
+        "day": "Día del mes",
+        "hour": "Hora del día",
+        "minute": "Minuto de la hora"
+    },
+    "best_scenario": "Características seleccionadas",
+    "best_model": "RandomForestRegressor"
+}
